@@ -1,15 +1,18 @@
 const scene = document.querySelector('a-scene');
 const catTarget = document.querySelector('#cat-target');
 const itemTarget = document.querySelector('#item-target');
+const dragonTarget = document.querySelector('#dragon-target');
 const catMotion = document.querySelector('#cat-motion');
+const catCharacter = document.querySelector('#cat-character');
 const powerRing = document.querySelector('#power-ring');
 const catStatus = document.querySelector('#cat-status');
 const itemStatus = document.querySelector('#item-status');
 const message = document.querySelector('#message');
 
 // เก็บสถานะการ์ดแยกกัน ทำให้ส่องใบไหนก่อนก็ได้
-const state = { catSeen: false, itemSeen: false };
+const state = { catSeen: false, itemSeen: false, dragonSeen: false };
 let powered = false;
+let scared = false;
 
 function shouldPowerCat() {
   return state.catSeen && state.itemSeen;
@@ -17,6 +20,7 @@ function shouldPowerCat() {
 
 function render() {
   const nextPowered = shouldPowerCat();
+  const nextScared = state.catSeen && state.dragonSeen;
   catStatus.textContent = state.catSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   itemStatus.textContent = state.itemSeen ? 'พบแล้ว' : 'ยังไม่พบ';
 
@@ -36,7 +40,22 @@ function render() {
     }
   }
 
-  if (powered) {
+  if (nextScared !== scared) {
+    scared = nextScared;
+    if (scared) {
+      catCharacter.setAttribute('animation__scared', {
+        property: 'rotation', from: '0 0 -7', to: '0 0 7',
+        dur: 75, dir: 'alternate', loop: true, easing: 'easeInOutSine'
+      });
+    } else {
+      catCharacter.removeAttribute('animation__scared');
+      catCharacter.setAttribute('rotation', '0 0 0');
+    }
+  }
+
+  if (scared) {
+    message.textContent = 'แมวสั่นกลัวมังกร!';
+  } else if (powered) {
     message.textContent = 'แมวได้พลังแล้ว! · วงแหวนพลังทำงาน';
   } else if (state.catSeen) {
     message.textContent = 'แมวรอไอเท็ม · ขยับการ์ดไอเท็มเข้ากล้อง';
@@ -63,6 +82,7 @@ function watchTarget(target, key) {
 
 watchTarget(catTarget, 'catSeen');
 watchTarget(itemTarget, 'itemSeen');
+watchTarget(dragonTarget, 'dragonSeen');
 scene.addEventListener('arReady', render);
 scene.addEventListener('arError', () => {
   message.textContent = 'เปิด AR ไม่ได้ · ตรวจสิทธิ์กล้องและพาธไฟล์ .mind';
