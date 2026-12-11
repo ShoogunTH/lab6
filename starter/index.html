@@ -60,11 +60,31 @@
       </a-entity>
     </a-entity>
 
-    <!-- targetIndex: 1 คือภาพที่สอง เพชรช่วยให้เห็นว่าระบบจับการ์ดปลาได้แล้ว
+    <!-- targetIndex: 1 คือภาพที่สอง โมเดลปลาจะปรากฏเมื่อระบบจับการ์ดปลาได้
          app.js ฟังเหตุการณ์ของการ์ดใบนี้ผ่าน id="item-target" -->
     <a-entity id="item-target" mindar-image-target="targetIndex: 1">
-      <a-octahedron radius="0.12" position="0 0 0.12"
-                    material="shader: flat; color: #ffb547"></a-octahedron>
+      <a-entity id="fish-model" position="0 0 0.15"
+                animation="property: position; from: 0 -0.025 0.15; to: 0 0.035 0.15; dur: 850; dir: alternate; loop: true; easing: easeInOutSine">
+        <!-- ลำตัว ครีบ และหางสร้างจากทรงรีสามมิติ -->
+        <a-sphere radius="1" scale="0.17 0.09 0.065" color="#ffb23c"></a-sphere>
+        <a-sphere radius="1" position="-0.022 0.079 0" rotation="0 0 -24"
+                  scale="0.065 0.034 0.022" color="#e77725"></a-sphere>
+        <a-sphere radius="1" position="-0.033 -0.018 0.061" rotation="0 0 28"
+                  scale="0.060 0.025 0.014" color="#e77725"></a-sphere>
+        <a-sphere radius="1" position="-0.033 -0.018 -0.061" rotation="0 0 28"
+                  scale="0.060 0.025 0.014" color="#e77725"></a-sphere>
+        <a-entity position="-0.14 0 0"
+                  animation="property: rotation; from: 0 -24 0; to: 0 24 0; dur: 320; dir: alternate; loop: true; easing: easeInOutSine">
+          <a-sphere radius="1" position="-0.046 0.039 0" rotation="0 0 -37"
+                    scale="0.076 0.032 0.020" color="#f58c2b"></a-sphere>
+          <a-sphere radius="1" position="-0.046 -0.039 0" rotation="0 0 37"
+                    scale="0.076 0.032 0.020" color="#f58c2b"></a-sphere>
+        </a-entity>
+        <a-sphere radius="0.024" position="0.102 0.028 0.047" color="#fff7df"></a-sphere>
+        <a-sphere radius="0.012" position="0.109 0.029 0.066" color="#312333"></a-sphere>
+        <a-sphere radius="0.024" position="0.102 0.028 -0.047" color="#fff7df"></a-sphere>
+        <a-sphere radius="0.012" position="0.109 0.029 -0.066" color="#312333"></a-sphere>
+      </a-entity>
     </a-entity>
   </a-scene>
   <!-- โหลดหลังประกาศองค์ประกอบทั้งหมด เพื่อให้ app.js เชื่อมเหตุการณ์ติดตามการ์ดได้ -->
