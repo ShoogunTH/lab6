@@ -7,20 +7,16 @@ const catStatus = document.querySelector('#cat-status');
 const itemStatus = document.querySelector('#item-status');
 const message = document.querySelector('#message');
 
-const demoMode = new URLSearchParams(location.search).has('demo');
 // เก็บสถานะการ์ดแยกกัน ทำให้ส่องใบไหนก่อนก็ได้
 const state = { catSeen: false, itemSeen: false };
 let powered = false;
 
 function shouldPowerCat() {
-  // TODO: แก้บรรทัด return false ด้านล่าง ให้ตรวจ state.catSeen และ state.itemSeen ด้วย &&
-  // ให้คืน true เฉพาะเมื่อทั้งสองค่าเป็น true พร้อมกัน ถ้าหายไปหนึ่งใบต้องคืน false
-  return false;
+  return state.catSeen && state.itemSeen;
 }
 
 function render() {
-  // หน้าเดโม (?demo) ใช้เงื่อนไขที่เตรียมไว้ URL ปกติเรียก shouldPowerCat() ที่นิสิตเติม
-  const nextPowered = demoMode ? state.catSeen && state.itemSeen : shouldPowerCat();
+  const nextPowered = shouldPowerCat();
   catStatus.textContent = state.catSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   itemStatus.textContent = state.itemSeen ? 'พบแล้ว' : 'ยังไม่พบ';
 
@@ -41,9 +37,7 @@ function render() {
   }
 
   if (powered) {
-    message.textContent = 'แมวได้พลังแล้ว!';
-  } else if (state.catSeen && state.itemSeen) {
-    message.textContent = 'พบทั้งสองใบแล้ว · เติม TODO ให้แมวตอบสนอง';
+    message.textContent = 'แมวได้พลังแล้ว! · วงแหวนพลังทำงาน';
   } else if (state.catSeen) {
     message.textContent = 'แมวรอไอเท็ม · ขยับการ์ดไอเท็มเข้ากล้อง';
   } else if (state.itemSeen) {
